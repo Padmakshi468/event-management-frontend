@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event List | Event Platform</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS (style.css) -->
+    <link href="css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Header (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Event Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+ 
+
+    <!-- Event List -->
+    <div class="container mt-3">
+        <div class="row">
+            <!-- Event Card 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="images/event1.png" class="card-img-top" alt="Tech Conference 2025">
+                    <div class="card-body">
+                        <h5 class="card-title">Tech Conference 2025</h5>
+                        <p class="card-text">Join us to explore tech innovation and connect with professionals in a dynamic, real-world environment.</p>
+                        <a href="book-event.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="images/event2.png" class="card-img-top" alt="Super English 2025">
+                    <div class="card-body">
+                        <h5 class="card-title">Super English 2025</h5>
+                        <p class="card-text">Unlock Your English Potential! Join us for an immersive experience where you can learn and master the English language.</p>
+                        <a href="book-event.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Event Card 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="images/event3.png" class="card-img-top" alt="Speak with Confidence">
+                    <div class="card-body">
+                        <h5 class="card-title">Speak with Confidence</h5>
+                        <p class="card-text">Are you ready to speak in front of an audience? Here you will have the chance to evaluate your speaking abilities in real-world scenarios.</p>
+                        <a href="book-event.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+       <!-- Add Event Button -->
+    <div class="container text-center my-4">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addEventModal">
+            + Add Event
+        </button>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal fade" id="addEventModal" tabindex="-1" aria-labelledby="addEventModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addEventModalLabel">Add New Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEventForm">
+                        <div class="mb-3">
+                            <label for="eventName" class="form-label">Event Name</label>
+                            <input type="text" class="form-control" id="eventName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventDescription" class="form-label">Event Description</label>
+                            <textarea class="form-control" id="eventDescription" rows="3" required></textarea>
+                        </div><div class="mb-3">
+  <label for="eventImage" class="form-label">Event Image</label>
+  <input type="file" class="form-control" id="eventImage" accept="image/*">
+</div>
+
+                        <div class="mb-3">
+                            <label for="eventDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="eventDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventSlots" class="form-label">Number of Slots</label>
+                            <input type="number" class="form-control" id="eventSlots" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="adminLink" class="form-label">College/University Admin Link (Optional)</label>
+                            <input type="url" class="form-control" id="adminLink" placeholder="https://">
+                        </div>
+                        <div class="mb-3">
+                            <label for="googleLink" class="form-label">Google Event Link (Optional)</label>
+                            <input type="url" class="form-control" id="googleLink" placeholder="https://">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" form="addEventForm">Create Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-3 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Event Platform. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- Your custom JS -->
+<script src="js/main.js"></script>
+
+
+
+
+</body>
+
+</html>
